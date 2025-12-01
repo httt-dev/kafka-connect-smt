@@ -1,2 +1,5 @@
 com\example\Filter.class
 com\example\FilterUnavailableColumns.class
+com\example\TableNameToTopic.class
+com\example\FilterUnavailableFields$SchemaCacheKey.class
+com\example\FilterUnavailableFields.class

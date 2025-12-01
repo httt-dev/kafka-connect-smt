@@ -1,2 +1,4 @@
-D:\workspace\docker\kafka-oracle-postgres\kafka-connect-smt\src\main\java\com\example\FilterUnavailableColumns.java
-D:\workspace\docker\kafka-oracle-postgres\kafka-connect-smt\src\main\java\com\example\Filter.java
+D:\workspace\java\kafka-connect-smt\src\main\java\com\example\FilterUnavailableColumns.java
+D:\workspace\java\kafka-connect-smt\src\main\java\com\example\FilterUnavailableFields.java
+D:\workspace\java\kafka-connect-smt\src\main\java\com\example\TableNameToTopic.java
+D:\workspace\java\kafka-connect-smt\src\main\java\com\example\Filter.java

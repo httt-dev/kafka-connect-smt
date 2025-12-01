@@ -1,3 +1,4 @@
+## SMT Kafka Lab
 
 ### Download maven 
 
@@ -17,4 +18,33 @@ Build JAR
 ```
 cd D:\workspace\java\kafka-connect-smt
 mvn clean package
+```
+
+### Co the dung trigger 
+
+```sql
+-- Tạo function để bỏ qua update nếu là placeholder
+CREATE OR REPLACE FUNCTION skip_debezium_unavailable()
+RETURNS TRIGGER AS $$
+BEGIN
+    -- Kiểm tra từng CLOB column
+    IF NEW.resume = '__debezium_unavailable_value' THEN
+        NEW.resume := OLD.resume;  -- Giữ giá trị cũ
+    END IF;
+    
+    IF NEW.description = '__debezium_unavailable_value' THEN
+        NEW.description := OLD.description;
+    END IF;
+    
+    -- Thêm các CLOB columns khác nếu có
+    
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Apply cho tất cả tables cần thiết
+CREATE TRIGGER prevent_unavailable_lob_update
+    BEFORE INSERT OR UPDATE ON table_name
+    FOR EACH ROW
+    EXECUTE FUNCTION skip_debezium_unavailable();
 ```
